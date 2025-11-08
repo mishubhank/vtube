@@ -17,10 +17,17 @@ import createUser from "./routes/createUser";
 const server = http.createServer(app);
 import { rooms } from "./websocket/socket";
 const websocketserver = new WebSocketServer({ server });
+import cors from "cors";
 setupRoom(websocketserver);
+app.use(
+  cors({
+    origin: "*",
+  })
+);
 app.use("/create-room", room);
 app.use("/join-room", joinroom);
 app.use("/create-user", createUser);
+
 const roomId = 4;
 //import { rooms } from "../socketStore";
 console.log("rooms currently: ", Array.from(rooms.keys()));
@@ -30,7 +37,7 @@ if (!rox) {
   console.log(`Room ${roomId} not found`);
 } else {
   console.log(`Clients in room ${roomId}:`);
-  for (const client of rox) {
+  for (const client of rox.clients) {
     console.log(client); // or log some property if available
   }
 }
